@@ -93,6 +93,7 @@ contract Marketplace is ReentrancyGuard {
         
         uint256 amount = offer.price;
         delete offers[nftAddress][tokenId][offerer];
+        delete listings[nftAddress][tokenId];
         
         // Transfer NFT
         nft.safeTransferFrom(msg.sender, offerer, tokenId);
